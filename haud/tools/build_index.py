@@ -112,7 +112,7 @@ def build(xlsx, cfgpath):
     o.append(f'<details class="pkd"><summary><span class="nm">各店本月 vs 自身歷史高峰（HAUD）</span></summary><div class="tw"><table class="pk"><tr><th>門市</th><th>{mon(L)}</th><th>前高（月份）</th><th>差距</th><th>結果</th></tr>')
     for c, cur, mx, mm, g in pk:
         cls, t = ('pk-new', '新高') if g > 0 else (('pk-eq', '持平') if g == 0 else ('pk-no', '未破'))
-        o.append(f'<tr><td>{c}{NM[c]}</td><td>{cur}</td><td>{mx}（{lab(mm)}）</td><td>{sgn(g) if g else "0"}</td><td class="{cls}">{t}</td></tr>')
+        o.append(f'<tr><td>{NM[c]}（{c}）</td><td>{cur}</td><td>{mx}（{lab(mm)}）</td><td>{sgn(g) if g else "0"}</td><td class="{cls}">{t}</td></tr>')
     core5 = ['HAUD', 'HAMD', 'Ultra UD', 'Ultra MD', 'Complete']
     p1 = sum(tot[s] for s in core5); p1L = int(p1[L]); p1h = p1[:P]; p1pk = int(p1h.max()); p1m = p1h.idxmax()
     newl = '、'.join(NM[c] + ('（含重複列）' if c in K.DUP_UNVERIFIED else '') for c, _, _, _, g in pk if g > 0)

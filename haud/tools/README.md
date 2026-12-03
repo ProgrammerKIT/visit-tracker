@@ -14,6 +14,7 @@
 | `build_index.py`／`build_rank.py`／`build_alert_v2.py` | index.html、rank.html、App 警示檔 v2 建置（2026-12-03 起；HTML 只能由此產生） |
 | `periods/p<期別>.py` | 期別設定：鎖定表、裁定、文字（只含已公開於報告之內容） |
 | `templates/` | 版面基準：index `<head>`（含佑全 logo）與搜尋／回到頂端腳本、rank `<head>` |
+| `export_rank_png.py` | 三榜 PNG 6 張（430px、3 倍）；`gate.py --png-dir` 強制檢查（2026-12-03 起） |
 | `legacy_2026-10/` | 2026-10 期重構前原樣封存，**不得直接用於新期** |
 
 驗證：2026-11-13 以 2026-10 原始檔重跑，2026-09、2026-10 兩期之月合計、恢復缺口、相關係數、量池、微量店、26 家 M／N 與可搬動量全部與已裁定紀錄一致。
@@ -25,7 +26,8 @@ python3 -c "from hauddata import *; import json; print(json.dumps(step0_report(l
 python3 build_index.py <本期Excel> periods/p<期別>.py index.html
 python3 build_rank.py <本期Excel> periods/p<期別>.py rank.html
 python3 build_alert_v2.py periods/p<期別>.py <App檔>
-python3 gate.py --latest <YYYY-MM> --json <App檔> --index index.html --ledger 期別帳本.md --facts 事實表.md --rules 規則主檔.md --contract-version <現行> --haud-total <本期> --excel <本期Excel>
+python3 export_rank_png.py rank.html <YYYY-MM> <PNG資料夾>
+python3 gate.py --latest <YYYY-MM> --index index.html --rank rank.html --png-dir <PNG資料夾> --json <App檔> --index index.html --ledger 期別帳本.md --facts 事實表.md --rules 規則主檔.md --contract-version <現行> --haud-total <本期> --excel <本期Excel>
 python3 regress.py --build <本期Excel> <YYYY-MM>       # 第六步：本期裁定定案後建立期望值
 ```
 

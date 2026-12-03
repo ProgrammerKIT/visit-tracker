@@ -60,10 +60,41 @@ def md_codes(text):
     return hits
 
 
+def html_text(html, rank=False):
+    """HTML 轉純文字供門市稱呼掃描：去 <head>、<script>，移除版式許可之店碼小字
+    （深查 SOP 4-3／4-7 之 <small class="cd">店碼</small> 前綴；三榜 SOP 名下之 <small>店碼</small>），其餘標籤換成空白。"""
+    t = re.sub(r'<head>.*?</head>|<script>.*?</script>', ' ', html, flags=re.S)
+    t = re.sub(r'<small class="cd">[A-Z]?\d{4}</small>', '', t)
+    if rank:
+        t = re.sub(r'<small>[A-Z]?\d{4}</small>', '', t)
+    t = re.sub(r'<[^>]+>', '\n', t)
+    return '\n'.join(x.strip() for x in t.split('\n') if x.strip())
+
+
+def html_naming(html, rank=False):
+    """回傳違規清單：①店碼未置於中文名稱之後 ②深查頁佑全門市漏「佑全」前綴 ③三榜頁門市名仍帶「佑全」。"""
+    t = html_text(html, rank)
+    bad = [f'店碼：{h}' for h in md_codes(t)]
+    for code, nm in KNOWN.items():
+        if not nm.startswith('佑全'):
+            continue
+        short = nm[2:]
+        for m in re.finditer(re.escape(short), t):
+            has = t[max(0, m.start() - 2):m.start()] == '佑全'
+            if t.rfind('「', 0, m.start()) > t.rfind('」', 0, m.start()):
+                continue  # 「」內為原文引用（如原始檔異名），不檢查
+            if rank and has:
+                bad.append(f'三榜頁門市名帶「佑全」：{t[max(0, m.start()-4):m.end()+4]}')
+            elif not rank and not has:
+                bad.append(f'漏「佑全」前綴：{t[max(0, m.start()-6):m.end()+4]}')
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--latest', required=True); ap.add_argument('--json', action='append', default=[])
     ap.add_argument('--index'); ap.add_argument('--ledger'); ap.add_argument('--facts'); ap.add_argument('--rules'); ap.add_argument('--doc', action='append', default=[])  # 其他 md（兩份 SOP 等）
+    ap.add_argument('--rank'); ap.add_argument('--png-dir')
     ap.add_argument('--contract-version'); ap.add_argument('--haud-total'); ap.add_argument('--excel')
     a = ap.parse_args(); fails, notes = [], []
     if a.facts:
@@ -103,6 +134,35 @@ def main():
         fails.append(f'[跨檔] index.html 未見本期 HAUD 月總量 {a.haud_total}')
     if a.excel:
         rc, out = run(['regress.py', a.excel]); (fails if rc else notes).append(f'[回歸] {out}')
+
+    # ---- HTML 門市稱呼與三榜 PNG（2026-12-03 起強制；原為人工確認項）
+    mon = f'{int(a.latest[5:7])}月'
+    for f, isrank in ((a.index, False), (a.rank, True)):
+        if not f: continue
+        if not KNOWN: fails.append(f'[門市稱呼] {os.path.basename(f)}：須帶 --facts 才能掃描'); continue
+        h = html_naming(open(f, encoding='utf-8').read(), isrank)
+        (fails if h else notes).append(f'[門市稱呼] {os.path.basename(f)}：' + (f'{len(h)} 處違規 {h[:6]}' if h else '通過'))
+    if a.index and not a.rank:
+        fails.append('[同期] 未帶 --rank：index.html 與 rank.html 必須同期檢查')
+    if a.rank:
+        r = open(a.rank, encoding='utf-8').read()
+        if f'》{mon}銷售' not in r:
+            fails.append(f'[同期] rank.html 標題月份不是 {mon}')
+        if not a.png_dir:
+            fails.append('[三榜 PNG] 未帶 --png-dir（三榜 SOP：每張榜須附 430px、3 倍 PNG）')
+        else:
+            need = [f'rank_{a.latest}_{p}_{i}.png' for p in ('HAUD', 'Complete') for i in (1, 2, 3)]
+            miss = [n for n in need if not os.path.exists(os.path.join(a.png_dir, n))]
+            stale = [n for n in need if n not in miss and os.path.getmtime(os.path.join(a.png_dir, n)) < os.path.getmtime(a.rank)]
+            if miss or stale:
+                fails.append(f'[三榜 PNG] 缺 {miss} 舊於 rank.html {stale}（請跑 export_rank_png.py）')
+            else:
+                try:
+                    import struct
+                    bad = [n for n in need if struct.unpack('>I', open(os.path.join(a.png_dir, n), 'rb').read()[16:20])[0] != 1290]
+                except Exception as e:
+                    bad = [str(e)]
+                (fails if bad else notes).append('[三榜 PNG] 6 張 430px×3 ' + (f'寬度不符 {bad}' if bad else '通過'))
 
     for n in notes: print('✅', n)
     for f in fails: print('❌', f)

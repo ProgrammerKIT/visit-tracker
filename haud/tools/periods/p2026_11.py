@@ -7,7 +7,7 @@ PREV = '2026-10'
 TARGET = 220           # 11 月目標（事實表〈目標〉）
 NEXT_TARGET = 200      # 12 月目標（裁定單第 11 題維持）
 PRE_BASE = 172.9       # 獎勵前基準（歷史裁定第 13 條）
-RULES_VER = 'v3.2'; DEEP_SOP = 'v1.0l'; RANK_SOP = 'v1.0l'
+RULES_VER = 'v3.3'; DEEP_SOP = 'v1.0l'; RANK_SOP = 'v1.0l'
 LOCK_VER = 'v1.6'; LOCK_DATE = '2026-12-03'
 PREV_R = 0.668
 DUP_UNVERIFIED = {'1310': (1, 22), '1316': (8, 6), '1318': (4, 1), '1606': (3, 1), '1607': (3, 2),
