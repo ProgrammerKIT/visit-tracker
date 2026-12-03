@@ -133,6 +133,20 @@ def build(xlsx, cfgpath):
     low = sorted([c for c in CODES if R[c]['mult'] < 1], key=lambda c: R[c]['mult'])
     o.append('<div class="note">' + K.PRIO_NOTE.format(low='、'.join(f'{NM[c]} {R[c]["mult"]:.2f}' for c in low)) + '</div></div>\n')
 
+    # ---- 本期 App 警示店對照表（深查 SOP v1.0m 4-3b；名單取自期別設定 APP，gate 比對 App 檔）
+    o.append(f'<div class="card"><h2>本期 App 警示店（{len(K.APP)} 家）</h2>')
+    o.append('<div class="note" style="margin-top:0">App 名單＝<b>五條緊急店判準</b>（①A 階段止血 ②覆核佇列未定案 ③HAUD ⚠️ 未驗證 ④單店警語未結案 ⑤主軸修正之裁定）＋<b>拜訪優先序前 2 名</b>，上限 6 家、依可搬動量排序（規則主檔第七步）。<b>所以只有優先序前 2 名一定在 App 內</b>；第 3 名以後要符合緊急店判準才會入選。</div>')
+    o.append(f'<div class="tw"><table class="pk app" data-codes="{",".join(K.APP)}"><tr><th>#</th><th style="text-align:left">門市／入選判準</th><th>可搬動量</th></tr>')
+    for i, c in enumerate(K.APP, 1):
+        o.append(f'<tr><td>{i}</td><td style="text-align:left"><b>{NM[c]}（{c}）</b><br><small style="color:#636E7A">{K.APP_CRIT[c]}</small></td><td>{R[c]["move"]:.2f}<br><small style="color:#636E7A">優先序第 {RANK[c]}</small></td></tr>')
+    o.append('</table></div>')
+    skip = [c for c in ORDER[:5] if c not in K.APP]
+    if skip:
+        o.append('<div class="note"><b>優先序前 5 名但未入 App：</b>' + '；'.join(f'第 {RANK[c]} 名{NM[c]}——{K.APP_SKIP[c]}' for c in skip) + '。</div>')
+    if K.APP_DROP:
+        o.append('<div class="note"><b>符合判準但因上限落選：</b>' + '；'.join(f'{NM[c]}（可搬動量 {R[c]["move"]:.2f}）——{K.APP_DROP[c]}' for c in sorted(K.APP_DROP, key=lambda c: -R[c]['move'])) + '。</div>')
+    o.append('</div>\n')
+
     # ---- 下滑 TOP5／Complete 逆勢關注
     o.append('<div class="card"><details><summary><span class="nm">下滑 TOP5／Complete 逆勢關注（點開）</span><span class="st">HAUD 下滑 TOP5／Complete 逆勢關注｜切換</span></summary><div class="body">\n')
     o.append('<input type="radio" name="dn" id="dn-h" class="dnr" checked><input type="radio" name="dn" id="dn-c" class="dnr">\n<div class="dntabs"><label for="dn-h">HAUD</label><label for="dn-c">Complete</label></div>\n')

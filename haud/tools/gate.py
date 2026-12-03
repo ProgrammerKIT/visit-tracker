@@ -118,6 +118,14 @@ def main():
             miss = [s.get('storeCode') or re.match(r'^[A-Z]?\d+', s['name']).group(0) for s in d.get('stores', [])]
             miss = [c for c in miss if c not in idx]
             (fails if miss else notes).append(f'[跨檔] App 名單店碼皆見於 index.html：' + ('缺 ' + str(miss) if miss else '通過'))
+            mm = re.search(r'<table class="pk app" data-codes="([^"]*)"', idx)
+            codes = [s_['storeCode'] for s_ in d['stores']] if 'storeCode' in d['stores'][0] else None
+            if not mm:
+                fails.append('[跨檔] index.html 缺〈本期 App 警示店〉表（深查 SOP 4-3b）')
+            elif codes is not None and mm.group(1).split(',') != codes:
+                fails.append(f'[跨檔] index.html〈本期 App 警示店〉{mm.group(1)} ≠ App 檔名單與順序 {codes}')
+            elif codes is not None:
+                notes.append('[跨檔] App 檔名單與順序＝index.html〈本期 App 警示店〉表：通過')
 
     for f in [a.ledger, a.facts, a.rules] + a.doc:
         if not f: continue
