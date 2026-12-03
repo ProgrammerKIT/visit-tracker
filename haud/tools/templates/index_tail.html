@@ -1,0 +1,52 @@
+<script>
+(function(){
+ var q=document.getElementById('q'),qc=document.getElementById('qc'),qr=document.getElementById('qr');
+ if(!q)return;
+ var cards=[].slice.call(document.querySelectorAll('details.store'));
+ var grps=[].slice.call(document.querySelectorAll('h2.grp'));
+ cards.forEach(function(c){var n=c.querySelector('summary .nm');c.setAttribute('data-k',n?n.textContent:'');});
+ function reset(){
+  cards.forEach(function(c){c.classList.remove('hidden');c.open=false;});
+  grps.forEach(function(g){g.classList.remove('hidden');});
+  qr.textContent='';
+ }
+ function run(jump){
+  var v=q.value.replace(/\s+/g,'');
+  if(!v){reset();return;}
+  var n=0,first=null;
+  cards.forEach(function(c){
+   var hit=c.getAttribute('data-k').indexOf(v)>-1;
+   c.classList.toggle('hidden',!hit);
+   c.open=false;
+   if(hit){n++;if(!first)first=c;}
+  });
+  grps.forEach(function(g){
+   var e=g.nextElementSibling,any=false;
+   while(e&&e.tagName!=='H2'){
+    if(e.classList&&e.classList.contains('store')&&!e.classList.contains('hidden'))any=true;
+    e=e.nextElementSibling;
+   }
+   g.classList.toggle('hidden',!any);
+  });
+  qr.textContent=n?('找到 '+n+' 家，已跳至第 1 家'):'查無符合「'+v+'」的門市';
+  if(jump&&first){
+   var g=first.previousElementSibling;
+   while(g&&!(g.tagName==='H2'&&g.classList.contains('grp')))g=g.previousElementSibling;
+   var t=g||first;
+   if(q.blur)q.blur();
+   setTimeout(function(){
+    var y=t.getBoundingClientRect().top+window.pageYOffset-12;
+    window.scrollTo({top:y,behavior:'smooth'});
+   },60);
+  }
+ }
+ q.addEventListener('input',function(){if(!q.value)reset();});
+ q.addEventListener('change',function(){run(true);});
+ q.addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();run(true);}});
+ qc.addEventListener('click',function(){q.value='';reset();q.focus();});
+ var go=document.getElementById('qg');
+ if(go)go.addEventListener('click',function(){run(true);});
+})();
+</script>
+<button type="button" id="totop" aria-label="回到頂端"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script>(function(){var b=document.getElementById("totop");if(!b)return;var on=false;function f(){var s=window.pageYOffset>window.innerHeight;if(s!==on){on=s;b.classList.toggle("show",s);}}window.addEventListener("scroll",f,{passive:true});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});f();})();</script>
+</body></html>
