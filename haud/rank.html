@@ -74,6 +74,44 @@ body{-webkit-tap-highlight-color:rgba(245,130,31,.12);padding-left:max(8px,env(s
 .tabs label:active{filter:brightness(.95)}
 .nm{text-wrap:balance}
 @media (max-width:480px){td{padding-left:7px;padding-right:7px}th{padding-left:7px;padding-right:7px}}
+
+/* ── 三榜版式 v3（2026-12-19，Kit 指定參考圖之字體與排版風格；色彩沿用佑全橘綠）── */
+body{background:#FCF1E6;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Heiti TC",sans-serif}
+.blk{max-width:430px;margin:0 auto 30px}
+.blk>.hd{background:none;padding:0 0 0 18px;margin:0 2px 14px;position:relative;white-space:normal}
+.blk>.hd::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:6px;border-radius:2px;background:#F5821F}
+.blk>.hd h2{margin:0;font-size:23px;font-weight:900;color:#2A2420;letter-spacing:.5px;line-height:1.3;padding:0}
+.blk>.hd .sub{margin-top:8px;font-size:14px;color:#8C8279;letter-spacing:.3px;padding:0}
+.blk>.card,.blk>.jd{max-width:none;margin:0;background:#fff;border:1.5px solid #F2DCC6;border-radius:20px;box-shadow:none;overflow:hidden}
+.blk>.card table{margin:6px 0 0}
+.blk>.card td{border-bottom:1.5px solid #F7EBDF;padding:20px 6px;vertical-align:middle}
+.blk>.card tr:last-child td{border-bottom:none}
+.blk>.card td.rk{width:40px;padding-left:20px;font-size:40px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-1px}
+.blk>.card td.nm{font-size:19px;font-weight:900;color:#2A2420;letter-spacing:.5px;line-height:1.25}
+.blk>.card td.nm small{display:block;font-size:13px;font-weight:500;color:#A39A90;margin-top:6px;letter-spacing:.2px}
+.blk>.card td.tr{text-align:center;color:#8C8279;font-size:16px;font-weight:500;width:auto;letter-spacing:.3px}
+.blk>.card td.v{font-size:28px;font-weight:900;padding-right:20px;letter-spacing:-.3px;white-space:nowrap}
+.blk>.card td.v .nh{display:inline-flex;align-items:center;gap:3px;margin:0 12px 0 0;padding:6px 13px;border-radius:999px;background:#FFF1E6;border:1.5px solid #F5C9A5;color:#B4500A;font-size:14px;font-weight:800;letter-spacing:.5px;vertical-align:6px}
+.blk>.card .ft{border-top:1.5px solid #F7EBDF;padding:10px 20px 12px;font-size:11px;color:#A39A90;letter-spacing:.3px}
+.blk>.jd .row{padding:16px 20px;border-bottom:1.5px solid #F7EBDF;gap:12px}
+.blk>.jd .bd{flex:0 0 66px;padding:5px 0;border-radius:999px;font-size:12px;letter-spacing:.3px}
+.blk>.jd .tx{font-size:14px;line-height:1.65;color:#3B342C}.blk>.jd .tx b{font-size:16px;font-weight:900;color:#2A2420}
+.blk>.jd .tx small{color:#A39A90;font-size:12px}
+.blk>.jd .lg{background:#FEF7F0;padding:12px 20px;font-size:12px;line-height:1.7}
+.blk>.jd .ft{padding:10px 20px 12px;font-size:11px;color:#A39A90}
+.tabs label{border-radius:999px;border:1.5px solid #F2DCC6;font-weight:800;letter-spacing:.3px}
+@media (max-width:480px){
+ .blk>.hd h2{font-size:20px}
+ .blk>.hd .sub{font-size:13px}
+ .blk>.card td{padding:17px 4px}
+ .blk>.card td.rk{font-size:34px;width:32px;padding-left:14px}
+ .blk>.card td.nm{font-size:17px}
+ .blk>.card td.nm small{font-size:12px;margin-top:4px}
+ .blk>.card td.tr{font-size:14px}
+ .blk>.card td.v{font-size:23px;padding-right:14px}
+ .blk>.card td.v .nh{font-size:12px;padding:4px 10px;margin-right:8px;vertical-align:4px}
+}
+@media (max-width:400px){.blk>.card td.v .nh{display:flex;width:max-content;margin:0 0 6px auto;vertical-align:0}}
 </style>
 </head><body>
 <div class="back"><a href="index.html">← 回 HAUD 每店深查報告</a></div>
@@ -82,74 +120,74 @@ body{-webkit-tap-highlight-color:rgba(245,130,31,.12);padding-left:max(8px,env(s
 <div class="tabs"><label for="p-haud">視舒坦玻尿酸30單支</label><label for="p-comp">Complete</label></div>
 
 <div id="sec-haud">
-<div class="card"><div class="hd"><h2>《玻尿酸30入》11月銷售成長率TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
-<table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長率</th></tr>
+<section class="blk"><div class="hd"><h2>《玻尿酸30入》11月銷售成長率TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
+<div class="card"><table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長率</th></tr>
 <tr><td class="rk">1</td><td class="nm">淡水新市一藥局<small>1322</small></td><td class="tr r">3 → 9</td><td class="v r">+200.0%</td></tr>
 <tr><td class="rk">2</td><td class="nm">康和藥局<small>1310</small></td><td class="tr r">12 → 23</td><td class="v r">+91.7%</td></tr>
 <tr><td class="rk">3</td><td class="nm">信義吳興藥局<small>A1118</small></td><td class="tr r">8 → 13</td><td class="v r">+62.5%</td></tr>
 <tr><td class="rk">4</td><td class="nm">中城藥局<small>1703</small></td><td class="tr r">2 → 3</td><td class="v r"><span class="nh">🔥 創新高</span>+50.0%</td></tr>
 <tr><td class="rk">5</td><td class="nm">大安羅斯福藥局<small>A1107</small></td><td class="tr r">26 → 38</td><td class="v r"><span class="nh">🔥 創新高</span>+46.2%</td></tr>
-</table><div class="ft">佑全連鎖｜HAUD Offtake</div></div>
-<div class="card"><div class="hd"><h2>《玻尿酸30入》11月銷售成長TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
-<table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長</th></tr>
+</table><div class="ft">佑全連鎖｜HAUD Offtake</div></div></section>
+<section class="blk"><div class="hd"><h2>《玻尿酸30入》11月銷售成長TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
+<div class="card"><table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長</th></tr>
 <tr><td class="rk">1</td><td class="nm">大安羅斯福藥局<small>A1107</small></td><td class="tr r">26 → 38</td><td class="v r"><span class="nh">🔥 創新高</span>+12</td></tr>
 <tr><td class="rk">2</td><td class="nm">康和藥局<small>1310</small></td><td class="tr r">12 → 23</td><td class="v r">+11</td></tr>
 <tr><td class="rk">3</td><td class="nm">淡水新市一藥局<small>1322</small></td><td class="tr r">3 → 9</td><td class="v r">+6</td></tr>
 <tr><td class="rk">4</td><td class="nm">信義吳興藥局<small>A1118</small></td><td class="tr r">8 → 13</td><td class="v r">+5</td></tr>
 <tr><td class="rk">5</td><td class="nm">永和中山藥局<small>1316</small></td><td class="tr r">11 → 14</td><td class="v r">+3</td></tr>
-</table><div class="ft">佑全連鎖｜HAUD Offtake</div></div>
-<div class="card"><div class="hd"><h2>《玻尿酸30入》11月銷售量TOP5</h2><div class="sub">2026年11月（盒）</div></div>
-<table><tr><th>排名</th><th>門市</th><th class="r">銷量</th></tr>
+</table><div class="ft">佑全連鎖｜HAUD Offtake</div></div></section>
+<section class="blk"><div class="hd"><h2>《玻尿酸30入》11月銷售量TOP5</h2><div class="sub">2026年11月（盒）</div></div>
+<div class="card"><table><tr><th>排名</th><th>門市</th><th class="r">銷量</th></tr>
 <tr><td class="rk">1</td><td class="nm">大安羅斯福藥局<small>A1107</small></td><td class="v r"><span class="nh">🔥 創新高</span>38</td></tr>
 <tr><td class="rk">2</td><td class="nm">康和藥局<small>1310</small></td><td class="v r">23</td></tr>
 <tr><td class="rk">3</td><td class="nm">中山龍江二藥局<small>A1109</small></td><td class="v r">17</td></tr>
 <tr><td class="rk">4</td><td class="nm">淡水淡金藥局<small>1309</small></td><td class="v r">16</td></tr>
 <tr><td class="rk">5</td><td class="nm">文山興隆藥局<small>A1114</small></td><td class="v r">16</td></tr>
-</table><div class="ft">佑全連鎖｜HAUD Offtake</div></div>
-<div class="jd"><div class="hd"><h2>上榜門市真偽判定</h2><div class="sub">榜一＋榜二上榜店，依主檔第三步框架逐家判定（表格內只放數字，判定另列於此）</div></div>
-<div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>淡水新市一藥局</b><small>1322</small><br>3→9 為低基期反彈，回到基期 8 附近；近期均仍低於基期 37%，不算成長。現場已排除斷貨。</div></div>
+</table><div class="ft">佑全連鎖｜HAUD Offtake</div></div></section>
+<section class="blk"><div class="hd"><h2>上榜門市真偽判定</h2><div class="sub">榜一＋榜二上榜店，依主檔第三步框架逐家判定（表格內只放數字，判定另列於此）</div></div>
+<div class="jd"><div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>淡水新市一藥局</b><small>1322</small><br>3→9 為低基期反彈，回到基期 8 附近；近期均仍低於基期 37%，不算成長。現場已排除斷貨。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>康和藥局</b><small>1310</small><br>12→23 追平全期最高，但 23 盒為 1＋22 兩列加總；去掉加總即不上榜。含重複列，未驗證。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>信義吳興藥局</b><small>A1118</small><br>8→13，13 盒為 9＋4 兩列加總；去掉加總為 9，不會上榜。含重複列，未驗證。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>中城藥局</b><small>1703</small><br>2→3 在體系新高，但 3 盒為 2＋1 兩列加總，去掉加總不創新高；新加入門市基期不適用。含重複列，未驗證。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>大安羅斯福藥局</b><small>A1107</small><br>26→38 創全期新高（舊峰 36），單列、無重複列；前兩月平台 26，屬單月孤峰，12 月 ≥30 才認列。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>永和中山藥局</b><small>1316</small><br>11→14，14 盒為 8＋6 兩列加總；去掉加總為 8，不會上榜。含重複列，未驗證。</div></div>
 <div class="lg">判定分三類：✅真實（近 3 月站上高點＋前期≥基期＋非單月孤峰，或有鋪墊之回升）／❌虛假（低基期反彈、微量雜訊、單月離群、擺幅內波動）／⚠️未驗證（下期見真章，自動列入必查點）。<b>11 月 HAUD 不在店員獎勵內</b>（Q4 獎勵品項為 HAMD＋Complete），以上成長皆為無獎勵下之成績。<b>11 月 HAUD 重複列 10 組經 Kit 2026-12-03 裁定加總合併</b>，去掉加總即不上榜者一律判 ⚠️（含重複列，未驗證）。並列：榜二第 5–6 名增量同為 +3（永和中山、中山龍江二），依成長率排列，中山龍江二（+21.4%）落榜；榜三第 4–5 名同為 16 盒（淡水淡金、文山興隆），依增量較高者排前。</div>
-<div class="ft">佑全連鎖｜HAUD Offtake</div></div>
+<div class="ft">佑全連鎖｜HAUD Offtake</div></div></section>
 </div>
 
 <div id="sec-comp">
-<div class="card"><div class="hd"><h2>《全效型．康復力》11月銷售成長率TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
-<table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長率</th></tr>
+<section class="blk"><div class="hd"><h2>《全效型．康復力》11月銷售成長率TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
+<div class="card"><table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長率</th></tr>
 <tr><td class="rk">1</td><td class="nm">淡水新市一藥局<small>1322</small></td><td class="tr r">1 → 3</td><td class="v r">+200.0%</td></tr>
 <tr><td class="rk">2</td><td class="nm">蘇澳中山藥局<small>1606</small></td><td class="tr r">1 → 3</td><td class="v r"><span class="nh">🔥 創新高</span>+200.0%</td></tr>
 <tr><td class="rk">3</td><td class="nm">淡水清水藥局<small>A1308</small></td><td class="tr r">4 → 9</td><td class="v r"><span class="nh">🔥 創新高</span>+125.0%</td></tr>
 <tr><td class="rk">4</td><td class="nm">文山木新藥局<small>A1113</small></td><td class="tr r">1 → 2</td><td class="v r">+100.0%</td></tr>
 <tr><td class="rk">5</td><td class="nm">羅東公正藥局<small>1601</small></td><td class="tr r">5 → 8</td><td class="v r"><span class="nh">🔥 創新高</span>+60.0%</td></tr>
-</table><div class="ft">佑全連鎖｜Complete Offtake</div></div>
-<div class="card"><div class="hd"><h2>《全效型．康復力》11月銷售成長TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
-<table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長</th></tr>
+</table><div class="ft">佑全連鎖｜Complete Offtake</div></div></section>
+<section class="blk"><div class="hd"><h2>《全效型．康復力》11月銷售成長TOP5</h2><div class="sub">2026年11月 vs 10月（盒）</div></div>
+<div class="card"><table><tr><th>排名</th><th>門市</th><th class="r">上月 → 本月</th><th class="r">成長</th></tr>
 <tr><td class="rk">1</td><td class="nm">淡水清水藥局<small>A1308</small></td><td class="tr r">4 → 9</td><td class="v r"><span class="nh">🔥 創新高</span>+5</td></tr>
 <tr><td class="rk">2</td><td class="nm">羅東公正藥局<small>1601</small></td><td class="tr r">5 → 8</td><td class="v r"><span class="nh">🔥 創新高</span>+3</td></tr>
 <tr><td class="rk">3</td><td class="nm">宜蘭礁溪藥局<small>1608</small></td><td class="tr r">0 → 3</td><td class="v r">+3</td></tr>
 <tr><td class="rk">4</td><td class="nm">淡水新市一藥局<small>1322</small></td><td class="tr r">1 → 3</td><td class="v r">+2</td></tr>
 <tr><td class="rk">5</td><td class="nm">蘇澳中山藥局<small>1606</small></td><td class="tr r">1 → 3</td><td class="v r"><span class="nh">🔥 創新高</span>+2</td></tr>
-</table><div class="ft">佑全連鎖｜Complete Offtake</div></div>
-<div class="card"><div class="hd"><h2>《全效型．康復力》11月銷售量TOP5</h2><div class="sub">2026年11月（盒）</div></div>
-<table><tr><th>排名</th><th>門市</th><th class="r">銷量</th></tr>
+</table><div class="ft">佑全連鎖｜Complete Offtake</div></div></section>
+<section class="blk"><div class="hd"><h2>《全效型．康復力》11月銷售量TOP5</h2><div class="sub">2026年11月（盒）</div></div>
+<div class="card"><table><tr><th>排名</th><th>門市</th><th class="r">銷量</th></tr>
 <tr><td class="rk">1</td><td class="nm">淡水清水藥局<small>A1308</small></td><td class="v r"><span class="nh">🔥 創新高</span>9</td></tr>
 <tr><td class="rk">2</td><td class="nm">文山興隆藥局<small>A1114</small></td><td class="v r">9</td></tr>
 <tr><td class="rk">3</td><td class="nm">羅東公正藥局<small>1601</small></td><td class="v r"><span class="nh">🔥 創新高</span>8</td></tr>
 <tr><td class="rk">4</td><td class="nm">大安羅斯福藥局<small>A1107</small></td><td class="v r">6</td></tr>
 <tr><td class="rk">5</td><td class="nm">宜蘭和睦藥局<small>1605</small></td><td class="v r">4</td></tr>
-</table><div class="ft">佑全連鎖｜Complete Offtake</div></div>
-<div class="jd"><div class="hd"><h2>上榜門市真偽判定</h2><div class="sub">榜一＋榜二上榜店，依主檔第三步框架逐家判定（表格內只放數字，判定另列於此）</div></div>
-<div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>淡水新市一藥局</b><small>1322</small><br>1→3 在 0–8 擺幅內，低基期反彈。</div></div>
+</table><div class="ft">佑全連鎖｜Complete Offtake</div></div></section>
+<section class="blk"><div class="hd"><h2>上榜門市真偽判定</h2><div class="sub">榜一＋榜二上榜店，依主檔第三步框架逐家判定（表格內只放數字，判定另列於此）</div></div>
+<div class="jd"><div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>淡水新市一藥局</b><small>1322</small><br>1→3 在 0–8 擺幅內，低基期反彈。</div></div>
 <div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>蘇澳中山藥局</b><small>1606</small><br>微量 1→3 雖創新高（舊峰 2），中位數 1，屬低基期暴衝，成長率被分母放大。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>淡水清水藥局</b><small>A1308</small><br>4→9 創全期新高（舊峰 4），4、4、4 平台後跳升；E2 獎勵期，須併列獎勵效應。12 月 ≥6 才認列。</div></div>
 <div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>文山木新藥局</b><small>A1113</small><br>微量 1→2，在 0–3 擺幅內。</div></div>
 <div class="row"><span class="bd un">⚠️ 未驗證</span><div class="tx"><b>羅東公正藥局</b><small>1601</small><br>5→8 創全期新高（舊峰 7），1、5、8 連升；E2 獎勵期，須併列獎勵效應。12 月 ≥6 才認列。</div></div>
 <div class="row"><span class="bd no">❌ 虛假</span><div class="tx"><b>宜蘭礁溪藥局</b><small>1608</small><br>0→3 為歸零後回復，回到 3–6 常態擺幅。</div></div>
 <div class="lg">判定分三類：✅真實／❌虛假／⚠️未驗證（定義同 HAUD）。<b>Complete 於 2026-10～12 為 E2 店員競賽獎勵品項</b>，本月全通路 127→87 回落，所有成長均須併列獎勵效應；Complete ⚠️ 店只進必查點、不列 App。並列：榜一第 1–2 名成長率同為 +200%（淡水新市一、蘇澳中山），依增量同為 +2、依店碼排列；榜二第 4–5 名增量同為 +2（淡水新市一、蘇澳中山），依成長率同為 +200%、依店碼排列，中山龍江二、樹林博愛（+2，上月 0）因此落榜。</div>
-<div class="ft">佑全連鎖｜Complete Offtake</div></div>
+<div class="ft">佑全連鎖｜Complete Offtake</div></div></section>
 </div>
 </body></html>
