@@ -27,7 +27,7 @@ def table(sku, d, kind, L, P, nm):
     else:
         r = d.sort_values(['cur', 'inc', 'code'], ascending=[False, False, True]).head(5)
         h2, sub, col = f'{TITLE[sku]}{ml}月銷售量TOP5', f'{L[:4]}年{ml}月（盒）', '銷量'
-    o = [f'<div class="card"><div class="hd"><h2>{h2}</h2><div class="sub">{sub}</div></div>\n<table><tr><th>排名</th><th>門市</th>']
+    o = [f'<section class="blk"><div class="hd"><h2>{h2}</h2><div class="sub">{sub}</div></div>\n<div class="card"><table><tr><th>排名</th><th>門市</th>']
     o.append('<th class="r">上月 → 本月</th>' if kind != 3 else '')
     o.append(f'<th class="r">{col}</th></tr>\n')
     for i, (c, x) in enumerate(r.iterrows(), 1):
@@ -36,7 +36,7 @@ def table(sku, d, kind, L, P, nm):
         v = v.replace('-', '−')
         tr = f'<td class="tr r">{int(x.prev)} → {int(x.cur)}</td>' if kind != 3 else ''
         o.append(f'<tr><td class="rk">{i}</td><td class="nm">{nm[c]}<small>{c}</small></td>{tr}<td class="v r">{nh}{v}</td></tr>\n')
-    o.append(f'</table><div class="ft">{FOOT[sku]}</div></div>\n')
+    o.append(f'</table><div class="ft">{FOOT[sku]}</div></div></section>\n')
     return ''.join(o), list(r.index)
 
 
@@ -66,11 +66,11 @@ def build(xlsx, cfgp):
         vd = {c: (k, txt) for k, c, txt in K.RANK_VD[sku]}
         miss = [c for c in u if c not in vd]
         if miss: raise SystemExit(f'{sku} 上榜店缺真偽判定：{miss}')
-        o.append('<div class="jd"><div class="hd"><h2>上榜門市真偽判定</h2><div class="sub">榜一＋榜二上榜店，依主檔第三步框架逐家判定（表格內只放數字，判定另列於此）</div></div>\n')
+        o.append('<section class="blk"><div class="hd"><h2>上榜門市真偽判定</h2><div class="sub">榜一＋榜二上榜店，依主檔第三步框架逐家判定（表格內只放數字，判定另列於此）</div></div>\n<div class="jd">')
         for c in u:
             k, txt = vd[c]; cls, lb = BD[k]
             o.append(f'<div class="row"><span class="bd {cls}">{lb}</span><div class="tx"><b>{nm[c]}</b><small>{c}</small><br>{txt}</div></div>\n')
-        o.append(f'<div class="lg">{K.RANK_LG[sku]}</div>\n<div class="ft">{FOOT[sku]}</div></div>\n</div>\n')
+        o.append(f'<div class="lg">{K.RANK_LG[sku]}</div>\n<div class="ft">{FOOT[sku]}</div></div></section>\n</div>\n')
     o.append('</body></html>\n')
     return ''.join(o), tops
 
